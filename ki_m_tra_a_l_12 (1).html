@@ -1,0 +1,2139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiểm tra Địa lí 12</title>
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ===========================
+       Design Tokens (Light & Dark)
+       =========================== */
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --surface-glass: rgba(255, 255, 255, 0.85);
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --indigo: #4f46e5;
+      --success: #10b981;
+      --success-text: #065f46;
+      --success-bg: #ecfdf5;
+      --danger: #ef4444;
+      --danger-text: #991b1b;
+      --danger-bg: #fef2f2;
+      --warning: #f59e0b;
+      --warning-bg: #fffbeb;
+      --warning-text: #92400e;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
+      --shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.1);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 24px;
+    }
+
+    html.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-soft: #1e293b;
+      --surface-glass: rgba(17, 24, 39, 0.85);
+      --border: #263244;
+      --border-strong: #334155;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --indigo: #6366f1;
+      --success: #10b981;
+      --success-text: #6ee7b7;
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --danger: #ef4444;
+      --danger-text: #fca5a5;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --warning: #f59e0b;
+      --warning-bg: rgba(245, 158, 11, 0.14);
+      --warning-text: #fcd34d;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    /* ===========================
+       Reset & Base
+       =========================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ===========================
+       Hero Header
+       =========================== */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 52%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 28px 16px 56px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+
+    .hero-glow-1,
+    .hero-glow-2 {
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.25;
+      pointer-events: none;
+    }
+    .hero-glow-1 { top: -100px; right: -60px; background: #3b82f6; }
+    .hero-glow-2 { bottom: -100px; left: -60px; background: #6366f1; }
+
+    .hero-inner {
+      position: relative;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      color: #dbeafe;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25);
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .theme-btn:hover { background: rgba(255, 255, 255, 0.22); }
+    .theme-btn:active { transform: scale(0.97); }
+    .theme-btn svg { width: 15px; height: 15px; }
+
+    .hero-center {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .hero-title {
+      font-size: clamp(26px, 5vw, 40px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(14px, 2vw, 16px);
+      color: #cbd5e1;
+      font-weight: 500;
+      margin-bottom: 22px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #f8fafc;
+    }
+    .badge.highlight {
+      background: rgba(59, 130, 246, 0.35);
+      border-color: rgba(147, 197, 253, 0.4);
+      color: #eff6ff;
+    }
+
+    /* ===========================
+       Main Container & Toolbar
+       =========================== */
+    .container {
+      max-width: 920px;
+      margin: -28px auto 0;
+      padding: 0 16px 72px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 10px;
+      z-index: 30;
+      background: var(--surface-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 26px;
+    }
+
+    .toolbar-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+
+    .mode-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+    .mode-btn:hover { color: var(--text); }
+    .mode-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mode-hint {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .toolbar-row-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .progress-wrap {
+      flex: 1 1 240px;
+      min-width: 0;
+    }
+
+    .progress-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+
+    .progress-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .progress-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .progress-pct {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-pill svg { width: 14px; height: 14px; color: var(--primary); }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--indigo));
+      transition: width 0.3s ease;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .quick-jumps {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .jump-link {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 7px;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+    .jump-link:hover {
+      background: var(--surface);
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn svg { width: 15px; height: 15px; }
+
+    .btn-primary {
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--primary), var(--indigo));
+      box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.4);
+    }
+    .btn-primary:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-secondary {
+      color: var(--text-secondary);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover {
+      background: var(--border);
+      color: var(--text);
+    }
+
+    /* ===========================
+       Result Summary Card
+       =========================== */
+    .result-card {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-lg);
+    }
+    .result-card.show { display: block; }
+
+    .result-grid {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .ring-box {
+      position: relative;
+      width: 128px;
+      height: 128px;
+      flex-shrink: 0;
+      margin: 0 auto;
+    }
+    .ring-box svg {
+      width: 128px;
+      height: 128px;
+      transform: rotate(-90deg);
+    }
+    .ring-bg {
+      fill: none;
+      stroke: var(--border);
+      stroke-width: 10;
+    }
+    .ring-progress {
+      fill: none;
+      stroke-width: 10;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .ring-pct {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1;
+    }
+    .ring-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .result-info {
+      flex: 1 1 280px;
+    }
+
+    .rating-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      border: 1px solid transparent;
+    }
+    .rating-good {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border-color: var(--success);
+    }
+    .rating-mid {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .rating-low {
+      background: var(--warning-bg);
+      color: var(--warning-text);
+      border-color: var(--warning);
+    }
+
+    .result-title {
+      font-size: clamp(22px, 3vw, 28px);
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .result-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .stat-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .stat-val.blue { color: var(--primary); }
+    .stat-val.indigo { color: var(--indigo); }
+
+    /* ===========================
+       Section Headers
+       =========================== */
+    .section-block {
+      scroll-margin-top: 155px;
+    }
+    .section-block + .section-block {
+      margin-top: 44px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .section-num {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--primary), var(--indigo));
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px -4px rgba(37, 99, 235, 0.35);
+    }
+
+    .section-title {
+      font-size: clamp(16px, 2.5vw, 20px);
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* ===========================
+       Question Cards
+       =========================== */
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .q-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+    .q-card.highlight-miss {
+      border-color: var(--warning);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22);
+    }
+
+    .q-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    /* ===========================
+       Embedded SVG Charts
+       =========================== */
+    .chart-box {
+      margin: 0 0 16px;
+      padding: 16px 14px 12px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+    }
+
+    .chart-box svg {
+      display: block;
+      width: 100%;
+      max-width: 680px;
+      height: auto;
+      margin: 0 auto;
+    }
+
+    .chart-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      text-align: center;
+      color: var(--text);
+      margin-top: 10px;
+      line-height: 1.4;
+    }
+
+    .chart-source {
+      font-size: 11.5px;
+      font-style: italic;
+      text-align: center;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 14px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+      border: 1px solid rgba(15, 23, 42, 0.25);
+    }
+
+    .legend-line {
+      width: 22px;
+      height: 3px;
+      border-radius: 2px;
+      display: inline-block;
+      position: relative;
+    }
+
+    .legend-line::after {
+      content: "";
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: inherit;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .svg-axis { stroke: var(--text-secondary); stroke-width: 1.3; }
+    .svg-grid { stroke: var(--border-strong); stroke-width: 0.8; stroke-dasharray: 4 3; opacity: 0.65; }
+    .svg-tick { fill: var(--text-secondary); font-size: 11px; font-weight: 600; }
+    .svg-label { fill: var(--text); font-size: 11px; font-weight: 700; }
+    .svg-label-light { fill: #ffffff; font-size: 10.5px; font-weight: 800; }
+    .svg-unit { fill: var(--text-muted); font-size: 11px; font-weight: 700; }
+    .svg-year { fill: var(--text); font-size: 12px; font-weight: 800; }
+
+    /* MCQ Options */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .option-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      position: relative;
+    }
+    .option-card:hover {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+    .option-card input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .opt-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      transition: all 0.18s ease;
+    }
+
+    .opt-text {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      padding-top: 2px;
+    }
+
+    .option-card.selected:not(.correct):not(.wrong) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .option-card.selected:not(.correct):not(.wrong) .opt-letter {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .option-card.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+    .option-card.correct .opt-letter {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+    .option-card.correct .opt-text {
+      color: var(--success-text);
+      font-weight: 700;
+    }
+
+    .option-card.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+    .option-card.wrong .opt-letter {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+    .option-card.wrong .opt-text {
+      color: var(--danger-text);
+      font-weight: 700;
+    }
+
+    .locked {
+      pointer-events: none;
+    }
+
+    /* True / False Statements */
+    .tf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tf-item {
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .tf-item.highlight-miss {
+      border-color: var(--warning);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22);
+    }
+
+    .tf-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .tf-text {
+      flex: 1 1 280px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .tf-pills {
+      display: inline-flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .tf-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 72px;
+      padding: 7px 14px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      position: relative;
+    }
+    .tf-pill:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .tf-pill input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .tf-pill.selected:not(.correct):not(.wrong) {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .tf-pill.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success-text);
+    }
+    .tf-pill.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger-text);
+    }
+
+    /* Feedback */
+    .feedback {
+      display: none;
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .feedback.show { display: block; }
+    .feedback.ok { color: var(--success-text); }
+    .feedback.err { color: var(--danger-text); }
+    .feedback.muted { color: var(--text-muted); }
+
+    /* Bottom CTA */
+    .bottom-cta {
+      margin-top: 32px;
+      padding: 22px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .bottom-cta h3 {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .bottom-cta p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .bottom-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #f8fafc;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: var(--shadow-lg);
+      backdrop-filter: blur(8px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .toast-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+    }
+
+    /* ===========================
+       Responsive
+       =========================== */
+    @media (max-width: 700px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+      .quick-jumps {
+        display: none;
+      }
+      .toolbar-actions {
+        width: 100%;
+      }
+      .toolbar-actions .btn {
+        flex: 1;
+      }
+      .mode-switch {
+        width: 100%;
+      }
+      .mode-btn {
+        flex: 1;
+        justify-content: center;
+      }
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .result-card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Header -->
+  <header class="hero">
+    <div class="hero-glow-1"></div>
+    <div class="hero-glow-2"></div>
+    <div class="hero-inner">
+      <div class="hero-top">
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span>Đề kiểm tra trực tuyến</span>
+        </div>
+        <button id="themeToggle" type="button" class="theme-btn" aria-label="Chuyển đổi chế độ sáng tối">
+          <svg id="moonIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+          </svg>
+          <svg id="sunIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <span id="themeLabel">Chế độ tối</span>
+        </button>
+      </div>
+
+      <div class="hero-center">
+        <h1 class="hero-title">KIỂM TRA ĐỊA LÍ 12</h1>
+        <p class="hero-subtitle">Trắc nghiệm nhiều phương án và trắc nghiệm đúng – sai</p>
+        <div class="badges">
+          <span class="badge">24 câu trắc nghiệm nhiều lựa chọn</span>
+          <span class="badge">4 câu đúng – sai (16 ý)</span>
+          <span class="badge highlight">Tổng: 40 ý</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- Sticky Glass Toolbar -->
+    <div class="toolbar">
+      <div class="toolbar-row-top">
+        <div class="mode-switch" role="tablist" aria-label="Chế độ làm bài">
+          <button id="modePracticeBtn" type="button" class="mode-btn active" role="tab" aria-selected="true">
+            Luyện tập (Xem ngay)
+          </button>
+          <button id="modeExamBtn" type="button" class="mode-btn" role="tab" aria-selected="false">
+            Kiểm tra (Nộp bài)
+          </button>
+        </div>
+        <div id="modeHint" class="mode-hint">Chọn đáp án sẽ hiện kết quả đúng/sai ngay và khóa câu đó.</div>
+      </div>
+
+      <div class="toolbar-row-bottom">
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <div class="progress-left">
+              <span id="progressText" class="progress-text">Đã làm: 0/40 ý</span>
+              <span id="progressPct" class="progress-pct">0%</span>
+            </div>
+            <div class="timer-pill" title="Thời gian làm bài">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <span id="timerText">00:00</span>
+            </div>
+          </div>
+          <div class="progress-track">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="toolbar-actions">
+          <div class="quick-jumps">
+            <a href="#section-1" class="jump-link">Phần I</a>
+            <a href="#section-2" class="jump-link">Phần II</a>
+          </div>
+          <button id="submitBtn" type="button" class="btn btn-primary">
+            <span id="submitBtnText">Xem tổng kết</span>
+          </button>
+          <button id="resetBtn" type="button" class="btn btn-secondary">Làm lại</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Result Summary Card -->
+    <section id="resultCard" class="result-card" aria-live="polite"></section>
+
+    <!-- Section I -->
+    <section id="section-1" class="section-block">
+      <div class="section-head">
+        <div class="section-num">I</div>
+        <div>
+          <h2 class="section-title">PHẦN I. TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN</h2>
+          <p class="section-sub">Chọn một phương án đúng nhất (A, B, C hoặc D) cho mỗi câu hỏi.</p>
+        </div>
+      </div>
+      <div id="mcqContainer" class="question-list"></div>
+    </section>
+
+    <!-- Section II -->
+    <section id="section-2" class="section-block">
+      <div class="section-head">
+        <div class="section-num">II</div>
+        <div>
+          <h2 class="section-title">PHẦN II. TRẮC NGHIỆM ĐÚNG – SAI</h2>
+          <p class="section-sub">Trong mỗi ý a), b), c), d) ở mỗi câu, chọn Đúng hoặc Sai.</p>
+        </div>
+      </div>
+      <div id="tfContainer" class="question-list"></div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <div class="bottom-cta">
+      <div>
+        <h3>Đã hoàn thành bài kiểm tra?</h3>
+        <p>Nhấn nút để xem bảng điểm tổng kết và đáp án chi tiết.</p>
+      </div>
+      <div class="bottom-actions">
+        <button id="unansweredBtn" type="button" class="btn btn-secondary">Câu chưa làm</button>
+        <button id="bottomSubmitBtn" type="button" class="btn btn-primary">Xem tổng kết</button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span class="toast-dot"></span>
+    <span id="toastText"></span>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ===========================
+         DATA (Exact original data)
+         =========================== */
+      var mcqs = [
+        { q: "Câu 1. Sông ngòi nước ta", o: ["đều là sông nhỏ.", "có tổng lượng nước rất lớn.", "phân bố đồng đều.", "có lượng phù sa rất ít."], a: 1 },
+        { q: "Câu 2. Phát biểu nào sau đây đúng với đặc điểm địa hình của miền Nam Trung Bộ và Nam Bộ?", o: ["Không có đồng bằng lớn.", "Có các khối núi và cao nguyên.", "Đều là địa hình núi cao.", "Núi đều có hướng đông – tây."], a: 1 },
+        { q: "Câu 3. Biểu hiện trực tiếp của sự suy thoái tài nguyên đất ở nước ta là", o: ["quỹ đất không lớn.", "có nhiều đất phù sa.", "phân bố không đều.", "nhiều nơi bị xói mòn."], a: 3 },
+        { q: "Câu 4. Phát biểu nào sau đây đúng với đặc điểm dân số nước ta?", o: ["Phân bố đồng đều.", "Quy mô dân số nhỏ.", "Có cơ cấu dân số trẻ.", "Cơ cấu đang trẻ hóa."], a: 2 },
+        { q: "Câu 5. Phát biểu nào sau đây đúng với đặc điểm nguồn lao động nước ta?", o: ["Quy mô rất nhỏ.", "Phân bố đồng đều.", "Chỉ có ở vùng đô thị.", "Nguồn lao động đông."], a: 3 },
+        { q: "Câu 6. Đô thị hóa nước ta có đặc điểm là", o: ["tốc độ tăng rất nhanh.", "gắn với nền nông nghiệp.", "tỉ lệ dân thành thị tăng.", "đồng đều giữa các vùng."], a: 1 },
+        { q: "Câu 7. Đặc điểm nào sau đây không đúng với khu vực kinh tế Nhà nước ở Việt Nam?", o: ["Quản lí các ngành và lĩnh vực kinh tế then chốt.", "Giữ vai trò chủ đạo trong nền kinh tế.", "Tỉ trọng giảm nhưng vẫn có sự biến động nhẹ.", "Tỉ trọng luôn giữ ổn định trong cơ cấu GDP."], a: 0 },
+        { q: "Câu 8. Vùng nào sau đây có diện tích trồng cây cao su lớn nhất nước ta?", o: ["Bắc Trung Bộ.", "Đồng bằng sông Hồng.", "Đông Nam Bộ.", "Trung du và miền núi phía Bắc."], a: 2 },
+        { q: "Câu 9. Vùng nào sau đây có số lượng đàn vịt nhiều nhất nước ta?", o: ["Đồng bằng sông Hồng.", "Nam Trung Bộ.", "Đồng bằng sông Cửu Long.", "Bắc Trung Bộ."], a: 2 },
+        { q: "Câu 10. Việc hình thành các khu công nghiệp và khu công nghệ cao ở nước ta hiện nay là biểu hiện của sự chuyển dịch cơ cấu công nghiệp theo", o: ["lãnh thổ.", "từng ngành.", "thành phần kinh tế.", "nhóm ngành."], a: 2 },
+        { q: "Câu 11. Công nghiệp sản xuất đồ uống thường tập trung phát triển ở các thành phố lớn chủ yếu do", o: ["lao động có kĩ thuật cao.", "có cơ sở vật chất kĩ thuật tốt.", "giao thông vận tải phát triển.", "thị trường tiêu thụ rộng lớn."], a: 3 },
+        { q: "Câu 12. Cho biểu đồ diện tích rừng trồng mới tập trung phân theo loại rừng giai đoạn 2018–2024. Nhận xét nào sau đây đúng?", o: ["Tổng diện tích rừng trồng mới tập trung của nước ta tăng liên tục.", "Năm 2024 so với năm 2018, diện tích rừng trồng mới là rừng sản xuất tăng.", "Năm 2024 so với năm 2018, diện tích rừng trồng mới là rừng khác tăng 6,6 nghìn ha.", "Tổng diện tích rừng trồng mới tập trung của nước ta giảm liên tục."], a: 1 },
+        { q: "Câu 13. Sông ngòi nước ta", o: ["đều là các hệ thống lớn.", "có tổng lượng nước rất thấp.", "đều có hướng vòng cung.", "có lượng phù sa lớn."], a: 3 },
+        { q: "Câu 14. Phát biểu nào sau đây đúng với đặc điểm địa hình của miền Bắc và Đông Bắc Bắc Bộ?", o: ["Đồi núi thấp chiếm ưu thế.", "Chủ yếu là các dãy núi cao.", "Chủ yếu là các đồng bằng.", "Núi đều có hướng tây – đông."], a: 0 },
+        { q: "Câu 15. Biểu hiện trực tiếp của sự suy thoái tài nguyên đất ở nước ta là", o: ["chủ yếu là đất nông nghiệp.", "đồng bằng ven biển hẹp.", "nhiều nơi bị nhiễm mặn.", "có đồng bằng châu thổ."], a: 2 },
+        { q: "Câu 16. Phát biểu nào sau đây đúng với đặc điểm dân số nước ta?", o: ["Quy mô dân số giảm dần.", "Quy mô dân số tăng dần.", "Cơ cấu dân số già.", "Mật độ dân số thấp."], a: 1 },
+        { q: "Câu 17. Phát biểu nào sau đây đúng với đặc điểm nguồn lao động nước ta?", o: ["Nguồn lao động đông.", "Đông đều giữa các vùng.", "Chất lượng rất cao.", "Phần lớn ở thành thị."], a: 0 },
+        { q: "Câu 18. Đô thị hóa nước ta có đặc điểm là", o: ["không có các thành phố.", "bắt đầu từ sau Đổi mới.", "tỉ lệ dân thành thị giảm.", "không đều giữa các vùng."], a: 3 },
+        { q: "Câu 19. Vai trò quan trọng của khu vực kinh tế có vốn đầu tư nước ngoài thể hiện ở", o: ["đóng góp cao nhất trong cơ cấu GDP.", "mang lại giá trị kinh tế ngày càng cao.", "giữ vai trò chủ đạo trong nền kinh tế.", "tỉ trọng trong cơ cấu GDP luôn ổn định."], a: 1 },
+        { q: "Câu 20. Vùng nào sau đây có diện tích trồng lúa lớn nhất nước ta?", o: ["Đồng bằng sông Cửu Long.", "Đông Nam Bộ.", "Bắc Trung Bộ.", "Đồng bằng sông Hồng."], a: 0 },
+        { q: "Câu 21. Vùng nào sau đây có số lượng trâu nhiều nhất nước ta?", o: ["Trung du và miền núi phía Bắc.", "Đông Nam Bộ.", "Đồng bằng sông Hồng.", "Nam Trung Bộ."], a: 0 },
+        { q: "Câu 22. Việc tăng tỉ trọng công nghiệp khu vực có vốn đầu tư nước ngoài ở nước ta hiện nay là biểu hiện rõ của sự chuyển dịch cơ cấu công nghiệp theo", o: ["lãnh thổ.", "từng ngành.", "thành phần kinh tế.", "nhóm ngành."], a: 2 },
+        { q: "Câu 23. Các nhà máy thủy điện công suất lớn ở nước ta thường được xây dựng ở vùng núi vì", o: ["có tiềm năng thủy năng dồi dào.", "địa hình bằng phẳng và rộng lớn.", "gần các khu công nghiệp tập trung.", "nhu cầu điện của dân cư tại chỗ."], a: 0 },
+        { q: "Câu 24. Dựa vào biểu đồ số lượng bò và sản lượng thịt bò giai đoạn 2017–2024, nhận xét nào đúng?", o: ["Số lượng bò và sản lượng thịt bò tăng liên tục.", "Số lượng bò và sản lượng thịt bò giảm liên tục.", "Năm 2024 so với năm 2017, sản lượng thịt bò tăng hơn 1,2 lần.", "Năm 2024 so với năm 2017, số lượng bò tăng 73,1 nghìn con."], a: 2 }
+      ];
+
+      var tfs = [
+        {
+          q: "Câu 1. Cho thông tin về sự chuyển dịch cơ cấu lao động theo ngành kinh tế theo hướng công nghiệp hóa, hiện đại hóa.",
+          s: [
+            ["a) Cơ cấu lao động theo ngành kinh tế của nước ta đang chuyển dịch theo hướng hiện đại.", true],
+            ["b) Tỉ lệ lao động trong ngành nông nghiệp, lâm nghiệp và thủy sản tăng nhanh.", false],
+            ["c) Lao động chuyển dịch sang ngành công nghiệp và dịch vụ góp phần nâng cao năng suất lao động xã hội.", true],
+            ["d) Việc đào tạo nghề cho lao động nông thôn góp phần đẩy nhanh tốc độ chuyển dịch cơ cấu lao động.", true]
+          ]
+        },
+        {
+          q: "Câu 2. Dựa vào biểu đồ cơ cấu sản lượng thủy sản nuôi trồng của nước ta năm 2020 và năm 2024.",
+          s: [
+            ["a) Tôm nuôi chiếm tỉ trọng sản lượng lớn nhất và tăng.", false],
+            ["b) Năm 2024 so với năm 2020, tỉ trọng sản lượng cá nuôi tăng thêm 3%.", false],
+            ["c) Nước ta có nhiều điều kiện thuận lợi để phát triển nuôi trồng thủy sản, nhất là vùng Đồng bằng sông Cửu Long.", true],
+            ["d) Nuôi trồng thủy sản ở nước ta đang phát triển theo hướng sản xuất hàng hóa, ứng dụng công nghệ cao, bền vững và nâng cao giá trị gia tăng.", true]
+          ]
+        },
+        {
+          q: "Câu 3. Cho thông tin về tác động của Cách mạng công nghiệp 4.0 đối với kinh tế và lao động.",
+          s: [
+            ["a) Cơ cấu lao động nước ta có sự chuyển dịch do tác động của cách mạng công nghiệp 4.0.", true],
+            ["b) Lao động nước ta có khả năng tiếp thu tiến bộ khoa học – công nghệ.", true],
+            ["c) Sự phát triển nhanh chóng của các thành tựu khoa học công nghệ hiện đại trên thế giới sẽ tạo ra lợi thế cạnh tranh lớn cho nguồn lao động của nước ta.", false],
+            ["d) Sự chuyển dịch cơ cấu lao động có mối quan hệ mật thiết với sự chuyển dịch cơ cấu kinh tế của nước ta.", true]
+          ]
+        },
+        {
+          q: "Câu 4. Dựa vào biểu đồ diện tích và sản lượng chè của nước ta giai đoạn 2017–2024.",
+          s: [
+            ["a) Diện tích chè của nước ta tăng liên tục trong giai đoạn từ 2017–2024.", false],
+            ["b) Năm 2024 so với năm 2017, sản lượng chè nước ta tăng thêm 179 nghìn tấn.", true],
+            ["c) Nước ta có nhiều điều kiện thuận lợi để phát triển cây chè, nhất là ở vùng Trung du và miền núi phía Bắc.", true],
+            ["d) Cây chè ở nước ta đang phát triển theo hướng sản xuất hàng hóa chất lượng cao, bền vững và nâng cao giá trị gia tăng.", true]
+          ]
+        }
+      ];
+
+      var LETTERS = ["A", "B", "C", "D"];
+      var TOTAL_ITEMS = mcqs.length + 16; // 40 ý
+
+      /* ===========================
+         SVG CHART GENERATORS
+         =========================== */
+      function buildChartForestSVG() {
+        // Phần I - Câu 12: Biểu đồ cột chồng diện tích rừng trồng mới (2018 - 2024)
+        var years = [
+          { y: "2018", sx: 268, khac: 14.4, total: 282.4 },
+          { y: "2020", sx: 260.3, khac: 9.6, total: 269.9 },
+          { y: "2022", sx: 294.5, khac: 12, total: 306.5 },
+          { y: "2024", sx: 296.2, khac: 7.8, total: 304 }
+        ];
+        var W = 640, H = 310;
+        var padL = 58, padR = 36, padT = 36, padB = 46;
+        var plotW = W - padL - padR;
+        var plotH = H - padT - padB;
+        var maxV = 350;
+
+        function yPos(val) {
+          return padT + plotH - (val / maxV) * plotH;
+        }
+
+        var gridHtml = "";
+        for (var v = 0; v <= maxV; v += 50) {
+          var yy = yPos(v);
+          if (v > 0) {
+            gridHtml += '<line x1="' + padL + '" y1="' + yy + '" x2="' + (W - padR) + '" y2="' + yy + '" class="svg-grid"/>';
+          }
+          gridHtml += '<line x1="' + (padL - 5) + '" y1="' + yy + '" x2="' + padL + '" y2="' + yy + '" class="svg-axis"/>';
+          gridHtml += '<text x="' + (padL - 10) + '" y="' + (yy + 4) + '" text-anchor="end" class="svg-tick">' + v + '</text>';
+        }
+
+        var barsHtml = "";
+        var slot = plotW / years.length;
+        var barW = 66;
+        years.forEach(function (d, idx) {
+          var cx = padL + slot * idx + slot / 2;
+          var x = cx - barW / 2;
+          var yBase = yPos(0);
+          var ySX = yPos(d.sx);
+          var hSX = yBase - ySX;
+          var yTot = yPos(d.total);
+          var hKhac = ySX - yTot;
+
+          barsHtml +=
+            '<rect x="' + x + '" y="' + ySX + '" width="' + barW + '" height="' + hSX + '" fill="#3b82f6" rx="2"/>' +
+            '<rect x="' + x + '" y="' + yTot + '" width="' + barW + '" height="' + hKhac + '" fill="#0f172a" rx="2"/>' +
+            '<text x="' + cx + '" y="' + (ySX + hSX / 2 + 4) + '" text-anchor="middle" class="svg-label-light">' + d.sx + '</text>' +
+            (hKhac >= 12
+              ? '<text x="' + cx + '" y="' + (yTot + hKhac / 2 + 3.5) + '" text-anchor="middle" class="svg-label-light" style="font-size:9.5px">' + d.khac + '</text>'
+              : '<text x="' + cx + '" y="' + (yTot + hKhac / 2 + 3.5) + '" text-anchor="middle" class="svg-label-light" style="font-size:9px">' + d.khac + '</text>') +
+            '<text x="' + cx + '" y="' + (yTot - 7) + '" text-anchor="middle" class="svg-label">' + d.total + '</text>' +
+            '<text x="' + cx + '" y="' + (yBase + 22) + '" text-anchor="middle" class="svg-tick">' + d.y + '</text>';
+        });
+
+        return (
+          '<div class="chart-box">' +
+            '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Biểu đồ diện tích rừng trồng mới tập trung 2018-2024">' +
+              '<text x="' + (padL - 8) + '" y="' + (padT - 14) + '" text-anchor="middle" class="svg-unit">Nghìn ha</text>' +
+              gridHtml +
+              '<line x1="' + padL + '" y1="' + padT + '" x2="' + padL + '" y2="' + (H - padB) + '" class="svg-axis"/>' +
+              '<line x1="' + padL + '" y1="' + (H - padB) + '" x2="' + (W - padR) + '" y2="' + (H - padB) + '" class="svg-axis"/>' +
+              barsHtml +
+              '<text x="' + (W - padR) + '" y="' + (H - 12) + '" text-anchor="end" class="svg-unit">Năm</text>' +
+            '</svg>' +
+            '<div class="chart-legend">' +
+              '<span class="legend-item"><span class="legend-swatch" style="background:#3b82f6"></span>Rừng sản xuất</span>' +
+              '<span class="legend-item"><span class="legend-swatch" style="background:#0f172a"></span>Rừng khác</span>' +
+            '</div>' +
+            '<div class="chart-title">Diện tích rừng trồng mới tập trung phân theo loại rừng của nước ta, giai đoạn 2018 - 2024</div>' +
+            '<div class="chart-source">(Nguồn: Cục Thống kê Việt Nam, năm 2024)</div>' +
+          '</div>'
+        );
+      }
+
+      function buildChartCattleSVG() {
+        // Phần I - Câu 24: Biểu đồ kết hợp cột và đường (2017 - 2024)
+        var data = [
+          { y: "2017", cows: 6285.3, meat: 394.1 },
+          { y: "2021", cows: 6365.3, meat: 466.4 },
+          { y: "2023", cows: 6331.9, meat: 489.6 },
+          { y: "2024", cows: 6212.2, meat: 490.9 }
+        ];
+        var W = 660, H = 320;
+        var padL = 62, padR = 58, padT = 38, padB = 46;
+        var plotW = W - padL - padR;
+        var plotH = H - padT - padB;
+        var maxCow = 7000;
+        var maxMeat = 600;
+
+        function yCow(v) { return padT + plotH - (v / maxCow) * plotH; }
+        function yMeat(v) { return padT + plotH - (v / maxMeat) * plotH; }
+
+        var gridHtml = "";
+        for (var c = 0; c <= maxCow; c += 1000) {
+          var yy = yCow(c);
+          if (c > 0) {
+            gridHtml += '<line x1="' + padL + '" y1="' + yy + '" x2="' + (W - padR) + '" y2="' + yy + '" class="svg-grid"/>';
+          }
+          gridHtml += '<line x1="' + (padL - 5) + '" y1="' + yy + '" x2="' + padL + '" y2="' + yy + '" class="svg-axis"/>';
+          gridHtml += '<text x="' + (padL - 10) + '" y="' + (yy + 4) + '" text-anchor="end" class="svg-tick">' + c + '</text>';
+        }
+        for (var m = 0; m <= maxMeat; m += 100) {
+          var ym = yMeat(m);
+          gridHtml += '<line x1="' + (W - padR) + '" y1="' + ym + '" x2="' + (W - padR + 5) + '" y2="' + ym + '" class="svg-axis"/>';
+          gridHtml += '<text x="' + (W - padR + 10) + '" y="' + (ym + 4) + '" text-anchor="start" class="svg-tick">' + m + '</text>';
+        }
+
+        var slot = plotW / data.length;
+        var barW = 62;
+        var barsHtml = "";
+        var points = [];
+        var lineLabels = "";
+
+        data.forEach(function (d, idx) {
+          var cx = padL + slot * idx + slot / 2;
+          var x = cx - barW / 2;
+          var yBase = yCow(0);
+          var yc = yCow(d.cows);
+          var hC = yBase - yc;
+          var ym = yMeat(d.meat);
+
+          barsHtml +=
+            '<rect x="' + x + '" y="' + yc + '" width="' + barW + '" height="' + hC + '" fill="#60a5fa" rx="2"/>' +
+            '<text x="' + cx + '" y="' + (yc - 7) + '" text-anchor="middle" class="svg-label">' + d.cows + '</text>' +
+            '<text x="' + cx + '" y="' + (yBase + 22) + '" text-anchor="middle" class="svg-tick">' + d.y + '</text>';
+
+          points.push(cx + "," + ym);
+          lineLabels +=
+            '<circle cx="' + cx + '" cy="' + ym + '" r="5" fill="#f97316" stroke="#ffffff" stroke-width="1.5"/>' +
+            '<text x="' + cx + '" y="' + (ym + 19) + '" text-anchor="middle" style="fill:#9a3412;font-size:10.5px;font-weight:800">' + d.meat + '</text>';
+        });
+
+        return (
+          '<div class="chart-box">' +
+            '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Biểu đồ số lượng bò và sản lượng thịt bò 2017-2024">' +
+              '<text x="' + (padL - 8) + '" y="' + (padT - 14) + '" text-anchor="middle" class="svg-unit">Nghìn con</text>' +
+              '<text x="' + (W - padR + 8) + '" y="' + (padT - 14) + '" text-anchor="middle" class="svg-unit">Nghìn tấn</text>' +
+              gridHtml +
+              barsHtml +
+              '<polyline fill="none" stroke="#f97316" stroke-width="3" stroke-linejoin="round" points="' + points.join(" ") + '"/>' +
+              lineLabels +
+              '<line x1="' + padL + '" y1="' + padT + '" x2="' + padL + '" y2="' + (H - padB) + '" class="svg-axis"/>' +
+              '<line x1="' + (W - padR) + '" y1="' + padT + '" x2="' + (W - padR) + '" y2="' + (H - padB) + '" class="svg-axis"/>' +
+              '<line x1="' + padL + '" y1="' + (H - padB) + '" x2="' + (W - padR) + '" y2="' + (H - padB) + '" class="svg-axis"/>' +
+              '<text x="' + (W - padR) + '" y="' + (H - 12) + '" text-anchor="end" class="svg-unit">Năm</text>' +
+            '</svg>' +
+            '<div class="chart-legend">' +
+              '<span class="legend-item"><span class="legend-swatch" style="background:#60a5fa"></span>Số lượng bò</span>' +
+              '<span class="legend-item"><span class="legend-line" style="background:#f97316"></span>Sản lượng thịt bò</span>' +
+            '</div>' +
+            '<div class="chart-title">Số lượng bò và sản lượng thịt bò của nước ta, giai đoạn 2017 - 2024</div>' +
+            '<div class="chart-source">(Nguồn: Cục Thống kê Việt Nam, năm 2024)</div>' +
+          '</div>'
+        );
+      }
+
+      function buildPieSlices(cx, cy, r, slices) {
+        var startAngle = -Math.PI / 2;
+        var out = "";
+        slices.forEach(function (s) {
+          var angle = (s.value / 100) * Math.PI * 2;
+          var endAngle = startAngle + angle;
+          var x1 = cx + r * Math.cos(startAngle);
+          var y1 = cy + r * Math.sin(startAngle);
+          var x2 = cx + r * Math.cos(endAngle);
+          var y2 = cy + r * Math.sin(endAngle);
+          var largeArc = angle > Math.PI ? 1 : 0;
+
+          var d = [
+            "M", cx, cy,
+            "L", x1, y1,
+            "A", r, r, 0, largeArc, 1, x2, y2,
+            "Z"
+          ].join(" ");
+
+          var mid = startAngle + angle / 2;
+          var lr = r * 0.62;
+          var lx = cx + lr * Math.cos(mid);
+          var ly = cy + lr * Math.sin(mid) + 4;
+
+          out +=
+            '<path d="' + d + '" fill="' + s.color + '" stroke="#ffffff" stroke-width="1.5"/>' +
+            '<text x="' + lx + '" y="' + ly + '" text-anchor="middle" style="fill:' + s.textColor + ';font-size:11.5px;font-weight:800">' + s.value + '%</text>';
+
+          startAngle = endAngle;
+        });
+        return out;
+      }
+
+      function buildChartAquaSVG() {
+        // Phần II - Câu 2: Biểu đồ tròn cơ cấu sản lượng thủy sản nuôi trồng (2020 & 2024)
+        var s2020 = [
+          { label: "Cá nuôi", value: 68.9, color: "#3b82f6", textColor: "#ffffff" },
+          { label: "Tôm nuôi", value: 19.9, color: "#f59e0b", textColor: "#0f172a" },
+          { label: "Thủy sản khác", value: 11.2, color: "#0f172a", textColor: "#ffffff" }
+        ];
+        var s2024 = [
+          { label: "Cá nuôi", value: 65.9, color: "#3b82f6", textColor: "#ffffff" },
+          { label: "Tôm nuôi", value: 23, color: "#f59e0b", textColor: "#0f172a" },
+          { label: "Thủy sản khác", value: 11.1, color: "#0f172a", textColor: "#ffffff" }
+        ];
+
+        return (
+          '<div class="chart-box">' +
+            '<svg viewBox="0 0 600 265" role="img" aria-label="Biểu đồ cơ cấu sản lượng thủy sản nuôi trồng năm 2020 và 2024">' +
+              buildPieSlices(165, 118, 92, s2020) +
+              '<text x="165" y="242" text-anchor="middle" class="svg-year">Năm 2020</text>' +
+              buildPieSlices(435, 118, 92, s2024) +
+              '<text x="435" y="242" text-anchor="middle" class="svg-year">Năm 2024</text>' +
+            '</svg>' +
+            '<div class="chart-legend">' +
+              '<span class="legend-item"><span class="legend-swatch" style="background:#3b82f6"></span>Cá nuôi</span>' +
+              '<span class="legend-item"><span class="legend-swatch" style="background:#f59e0b"></span>Tôm nuôi</span>' +
+              '<span class="legend-item"><span class="legend-swatch" style="background:#0f172a"></span>Thủy sản khác</span>' +
+            '</div>' +
+            '<div class="chart-title">Cơ cấu sản lượng thủy sản nuôi trồng của nước ta, năm 2020 và năm 2024 (Đơn vị: %)</div>' +
+            '<div class="chart-source">(Nguồn: Cục Thống kê Việt Nam, năm 2024)</div>' +
+          '</div>'
+        );
+      }
+
+      function buildChartTeaSVG() {
+        // Phần II - Câu 4: Biểu đồ kết hợp cột (Diện tích) và đường (Sản lượng) cây chè (2017 - 2024)
+        var data = [
+          { y: "2017", area: 129.3, output: 975.1 },
+          { y: "2019", area: 123.3, output: 1017.6 },
+          { y: "2021", area: 122.6, output: 1073 },
+          { y: "2024", area: 121.9, output: 1154.1 }
+        ];
+        var W = 660, H = 320;
+        var padL = 62, padR = 58, padT = 38, padB = 46;
+        var plotW = W - padL - padR;
+        var plotH = H - padT - padB;
+        var maxArea = 140;
+        var maxOutput = 1400;
+
+        function yArea(v) { return padT + plotH - (v / maxArea) * plotH; }
+        function yOut(v) { return padT + plotH - (v / maxOutput) * plotH; }
+
+        var gridHtml = "";
+        for (var a = 0; a <= maxArea; a += 20) {
+          var yy = yArea(a);
+          if (a > 0) {
+            gridHtml += '<line x1="' + padL + '" y1="' + yy + '" x2="' + (W - padR) + '" y2="' + yy + '" class="svg-grid"/>';
+          }
+          gridHtml += '<line x1="' + (padL - 5) + '" y1="' + yy + '" x2="' + padL + '" y2="' + yy + '" class="svg-axis"/>';
+          gridHtml += '<text x="' + (padL - 10) + '" y="' + (yy + 4) + '" text-anchor="end" class="svg-tick">' + a + '</text>';
+        }
+        for (var o = 0; o <= maxOutput; o += 200) {
+          var yo = yOut(o);
+          gridHtml += '<line x1="' + (W - padR) + '" y1="' + yo + '" x2="' + (W - padR + 5) + '" y2="' + yo + '" class="svg-axis"/>';
+          gridHtml += '<text x="' + (W - padR + 10) + '" y="' + (yo + 4) + '" text-anchor="start" class="svg-tick">' + o + '</text>';
+        }
+
+        var slot = plotW / data.length;
+        var barW = 62;
+        var barsHtml = "";
+        var points = [];
+        var lineLabels = "";
+
+        data.forEach(function (d, idx) {
+          var cx = padL + slot * idx + slot / 2;
+          var x = cx - barW / 2;
+          var yBase = yArea(0);
+          var ya = yArea(d.area);
+          var hA = yBase - ya;
+          var yo = yOut(d.output);
+
+          barsHtml +=
+            '<rect x="' + x + '" y="' + ya + '" width="' + barW + '" height="' + hA + '" fill="#10b981" rx="2"/>' +
+            '<text x="' + cx + '" y="' + (ya - 7) + '" text-anchor="middle" class="svg-label">' + d.area + '</text>' +
+            '<text x="' + cx + '" y="' + (yBase + 22) + '" text-anchor="middle" class="svg-tick">' + d.y + '</text>';
+
+          points.push(cx + "," + yo);
+          lineLabels +=
+            '<circle cx="' + cx + '" cy="' + yo + '" r="5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.5"/>' +
+            '<text x="' + cx + '" y="' + (yo + 19) + '" text-anchor="middle" style="fill:#92400e;font-size:10.5px;font-weight:800">' + d.output + '</text>';
+        });
+
+        return (
+          '<div class="chart-box">' +
+            '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Biểu đồ diện tích và sản lượng chè giai đoạn 2017-2024">' +
+              '<text x="' + (padL - 8) + '" y="' + (padT - 14) + '" text-anchor="middle" class="svg-unit">Nghìn ha</text>' +
+              '<text x="' + (W - padR + 8) + '" y="' + (padT - 14) + '" text-anchor="middle" class="svg-unit">Nghìn tấn</text>' +
+              gridHtml +
+              barsHtml +
+              '<polyline fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round" points="' + points.join(" ") + '"/>' +
+              lineLabels +
+              '<line x1="' + padL + '" y1="' + padT + '" x2="' + padL + '" y2="' + (H - padB) + '" class="svg-axis"/>' +
+              '<line x1="' + (W - padR) + '" y1="' + padT + '" x2="' + (W - padR) + '" y2="' + (H - padB) + '" class="svg-axis"/>' +
+              '<line x1="' + padL + '" y1="' + (H - padB) + '" x2="' + (W - padR) + '" y2="' + (H - padB) + '" class="svg-axis"/>' +
+              '<text x="' + (W - padR) + '" y="' + (H - 12) + '" text-anchor="end" class="svg-unit">Năm</text>' +
+            '</svg>' +
+            '<div class="chart-legend">' +
+              '<span class="legend-item"><span class="legend-swatch" style="background:#10b981"></span>Diện tích</span>' +
+              '<span class="legend-item"><span class="legend-line" style="background:#f59e0b"></span>Sản lượng</span>' +
+            '</div>' +
+            '<div class="chart-title">Diện tích và sản lượng chè của nước ta, giai đoạn 2017 - 2024</div>' +
+            '<div class="chart-source">(Nguồn: Cục Thống kê Việt Nam, năm 2024)</div>' +
+          '</div>'
+        );
+      }
+
+      /* ===========================
+         DOM REFERENCES
+         =========================== */
+      var mcqContainer = document.getElementById("mcqContainer");
+      var tfContainer = document.getElementById("tfContainer");
+      var progressText = document.getElementById("progressText");
+      var progressPct = document.getElementById("progressPct");
+      var progressFill = document.getElementById("progressFill");
+      var timerText = document.getElementById("timerText");
+      var resultCard = document.getElementById("resultCard");
+      var modePracticeBtn = document.getElementById("modePracticeBtn");
+      var modeExamBtn = document.getElementById("modeExamBtn");
+      var modeHint = document.getElementById("modeHint");
+      var submitBtn = document.getElementById("submitBtn");
+      var submitBtnText = document.getElementById("submitBtnText");
+      var bottomSubmitBtn = document.getElementById("bottomSubmitBtn");
+      var resetBtn = document.getElementById("resetBtn");
+      var unansweredBtn = document.getElementById("unansweredBtn");
+      var themeToggle = document.getElementById("themeToggle");
+      var moonIcon = document.getElementById("moonIcon");
+      var sunIcon = document.getElementById("sunIcon");
+      var themeLabel = document.getElementById("themeLabel");
+      var toast = document.getElementById("toast");
+      var toastText = document.getElementById("toastText");
+
+      /* ===========================
+         STATE
+         =========================== */
+      var currentMode = "practice"; // "practice" | "exam"
+      var elapsedSeconds = 0;
+      var timerId = null;
+      var toastId = null;
+
+      /* ===========================
+         RENDER QUESTIONS
+         =========================== */
+      function renderMCQ() {
+        mcqContainer.innerHTML = "";
+        mcqs.forEach(function (q, i) {
+          var card = document.createElement("article");
+          card.className = "q-card";
+          card.dataset.mcq = String(i);
+
+          var title = document.createElement("div");
+          title.className = "q-title";
+          title.textContent = q.q;
+          card.appendChild(title);
+
+          // Nhúng biểu đồ SVG cho Câu 12 (index 11) và Câu 24 (index 23)
+          if (i === 11) {
+            var chart12 = document.createElement("div");
+            chart12.innerHTML = buildChartForestSVG();
+            card.appendChild(chart12);
+          } else if (i === 23) {
+            var chart24 = document.createElement("div");
+            chart24.innerHTML = buildChartCattleSVG();
+            card.appendChild(chart24);
+          }
+
+          var grid = document.createElement("div");
+          grid.className = "options-grid";
+
+          q.o.forEach(function (optText, j) {
+            var label = document.createElement("label");
+            label.className = "option-card";
+            label.dataset.opt = String(j);
+
+            var input = document.createElement("input");
+            input.type = "radio";
+            input.name = "m" + i;
+            input.value = String(j);
+
+            var badge = document.createElement("span");
+            badge.className = "opt-letter";
+            badge.textContent = LETTERS[j];
+
+            var text = document.createElement("span");
+            text.className = "opt-text";
+            text.textContent = optText;
+
+            label.appendChild(input);
+            label.appendChild(badge);
+            label.appendChild(text);
+            grid.appendChild(label);
+          });
+
+          var fb = document.createElement("div");
+          fb.className = "feedback";
+          fb.id = "mf-" + i;
+
+          card.appendChild(grid);
+          card.appendChild(fb);
+          mcqContainer.appendChild(card);
+        });
+      }
+
+      function renderTF() {
+        tfContainer.innerHTML = "";
+        tfs.forEach(function (q, i) {
+          var card = document.createElement("article");
+          card.className = "q-card";
+
+          var title = document.createElement("div");
+          title.className = "q-title";
+          title.textContent = q.q;
+          card.appendChild(title);
+
+          // Nhúng biểu đồ tròn SVG cho Phần II - Câu 2 (index 1)
+          if (i === 1) {
+            var chartTF2 = document.createElement("div");
+            chartTF2.innerHTML = buildChartAquaSVG();
+            card.appendChild(chartTF2);
+          } else if (i === 3) {
+            // Nhúng biểu đồ kết hợp SVG cho Phần II - Câu 4 (index 3)
+            var chartTF4 = document.createElement("div");
+            chartTF4.innerHTML = buildChartTeaSVG();
+            card.appendChild(chartTF4);
+          }
+
+          var list = document.createElement("div");
+          list.className = "tf-list";
+
+          q.s.forEach(function (st, j) {
+            var item = document.createElement("div");
+            item.className = "tf-item";
+            item.dataset.tf = i + "-" + j;
+
+            var row = document.createElement("div");
+            row.className = "tf-row";
+
+            var text = document.createElement("p");
+            text.className = "tf-text";
+            text.textContent = st[0];
+
+            var pills = document.createElement("div");
+            pills.className = "tf-pills";
+
+            [
+              { val: "true", label: "Đúng" },
+              { val: "false", label: "Sai" }
+            ].forEach(function (choice) {
+              var pill = document.createElement("label");
+              pill.className = "tf-pill";
+
+              var input = document.createElement("input");
+              input.type = "radio";
+              input.name = "t" + i + "-" + j;
+              input.value = choice.val;
+
+              var span = document.createElement("span");
+              span.textContent = choice.label;
+
+              pill.appendChild(input);
+              pill.appendChild(span);
+              pills.appendChild(pill);
+            });
+
+            var fb = document.createElement("div");
+            fb.className = "feedback";
+            fb.id = "tf-" + i + "-" + j;
+
+            row.appendChild(text);
+            row.appendChild(pills);
+            item.appendChild(row);
+            item.appendChild(fb);
+            list.appendChild(item);
+          });
+
+          card.appendChild(list);
+          tfContainer.appendChild(card);
+        });
+      }
+
+      /* ===========================
+         TIMER
+         =========================== */
+      function formatTime(sec) {
+        var m = Math.floor(sec / 60);
+        var s = sec % 60;
+        return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+      }
+
+      function stopTimer() {
+        if (timerId !== null) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+      }
+
+      function startTimer() {
+        stopTimer();
+        timerId = setInterval(function () {
+          elapsedSeconds += 1;
+          timerText.textContent = formatTime(elapsedSeconds);
+        }, 1000);
+      }
+
+      /* ===========================
+         TOAST
+         =========================== */
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toast.classList.add("show");
+        if (toastId !== null) clearTimeout(toastId);
+        toastId = setTimeout(function () {
+          toast.classList.remove("show");
+        }, 2500);
+      }
+
+      /* ===========================
+         THEME TOGGLE
+         =========================== */
+      function applyTheme(isDark) {
+        if (isDark) {
+          document.documentElement.classList.add("dark");
+          moonIcon.style.display = "none";
+          sunIcon.style.display = "block";
+          themeLabel.textContent = "Chế độ sáng";
+        } else {
+          document.documentElement.classList.remove("dark");
+          moonIcon.style.display = "block";
+          sunIcon.style.display = "none";
+          themeLabel.textContent = "Chế độ tối";
+        }
+      }
+
+      var savedTheme = null;
+      try {
+        savedTheme = localStorage.getItem("dia_li_12_theme");
+      } catch (e) {
+        savedTheme = null;
+      }
+      if (savedTheme === "dark") {
+        applyTheme(true);
+      } else if (savedTheme === "light") {
+        applyTheme(false);
+      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        applyTheme(true);
+      }
+
+      themeToggle.addEventListener("click", function () {
+        var nextDark = !document.documentElement.classList.contains("dark");
+        applyTheme(nextDark);
+        try {
+          localStorage.setItem("dia_li_12_theme", nextDark ? "dark" : "light");
+        } catch (e) {
+          // Ignore storage restrictions
+        }
+      });
+
+      /* ===========================
+         MODE SWITCHER
+         =========================== */
+      function updateModeUI() {
+        if (currentMode === "practice") {
+          modePracticeBtn.classList.add("active");
+          modePracticeBtn.setAttribute("aria-selected", "true");
+          modeExamBtn.classList.remove("active");
+          modeExamBtn.setAttribute("aria-selected", "false");
+          modeHint.textContent = "Chọn đáp án sẽ hiện kết quả đúng/sai ngay và khóa câu đó.";
+          submitBtnText.textContent = "Xem tổng kết";
+          bottomSubmitBtn.textContent = "Xem tổng kết";
+        } else {
+          modeExamBtn.classList.add("active");
+          modeExamBtn.setAttribute("aria-selected", "true");
+          modePracticeBtn.classList.remove("active");
+          modePracticeBtn.setAttribute("aria-selected", "false");
+          modeHint.textContent = "Tự do đổi đáp án. Nhấn “Nộp bài” để chấm điểm toàn bộ.";
+          submitBtnText.textContent = "Nộp bài";
+          bottomSubmitBtn.textContent = "Nộp bài ngay";
+        }
+      }
+
+      function switchMode(mode) {
+        if (currentMode === mode) return;
+        currentMode = mode;
+        updateModeUI();
+        resetQuiz();
+        showToast(
+          mode === "practice"
+            ? "Chế độ 1: Luyện tập (Xem đáp án ngay)"
+            : "Chế độ 2: Kiểm tra (Nộp bài mới xem đáp án)"
+        );
+      }
+
+      /* ===========================
+         PROGRESS & SELECTION STYLES
+         =========================== */
+      function updateProgress() {
+        var done = document.querySelectorAll('input[type="radio"]:checked').length;
+        var pct = Math.round((done / TOTAL_ITEMS) * 100);
+        progressText.textContent = "Đã làm: " + done + "/" + TOTAL_ITEMS + " ý";
+        progressPct.textContent = pct + "%";
+        progressFill.style.width = pct + "%";
+      }
+
+      function gradeSingleMCQ(i) {
+        var q = mcqs[i];
+        var card = mcqContainer.querySelector('[data-mcq="' + i + '"]');
+        var chosen = card.querySelector("input:checked");
+        var fb = document.getElementById("mf-" + i);
+        var opts = card.querySelectorAll(".option-card");
+        if (!chosen) return;
+
+        var val = parseInt(chosen.value, 10);
+        opts.forEach(function (opt, j) {
+          opt.classList.add("locked");
+          opt.classList.remove("correct", "wrong");
+          var input = opt.querySelector("input");
+          if (input) input.disabled = true;
+          if (j === q.a) opt.classList.add("correct");
+        });
+
+        fb.classList.add("show");
+        if (val === q.a) {
+          fb.className = "feedback show ok";
+          fb.textContent = "✓ Chính xác! Đáp án đúng: " + LETTERS[q.a];
+        } else {
+          opts[val].classList.add("wrong");
+          fb.className = "feedback show err";
+          fb.textContent = "✕ Chưa đúng. Đáp án đúng: " + LETTERS[q.a];
+        }
+      }
+
+      function gradeSingleTF(i, j) {
+        var answer = tfs[i].s[j][1];
+        var item = tfContainer.querySelector('[data-tf="' + i + "-" + j + '"]');
+        var chosen = item.querySelector("input:checked");
+        var fb = document.getElementById("tf-" + i + "-" + j);
+        var pills = item.querySelectorAll(".tf-pill");
+        if (!chosen) return;
+
+        var isRight = (chosen.value === "true") === answer;
+        pills.forEach(function (pill) {
+          pill.classList.add("locked");
+          var input = pill.querySelector("input");
+          if (input) input.disabled = true;
+        });
+
+        var selectedPill = chosen.closest(".tf-pill");
+        fb.classList.add("show");
+        if (isRight) {
+          selectedPill.classList.add("correct");
+          fb.className = "feedback show ok";
+          fb.textContent = "✓ Chính xác!";
+        } else {
+          selectedPill.classList.add("wrong");
+          fb.className = "feedback show err";
+          fb.textContent = "✕ Chưa đúng. Đáp án đúng: " + (answer ? "Đúng" : "Sai");
+        }
+      }
+
+      document.addEventListener("change", function (e) {
+        var target = e.target;
+        if (!target || target.type !== "radio") return;
+
+        var name = target.name;
+        if (name.startsWith("m")) {
+          var idx = parseInt(name.slice(1), 10);
+          var card = mcqContainer.querySelector('[data-mcq="' + idx + '"]');
+          if (card) {
+            card.querySelectorAll(".option-card").forEach(function (el) {
+              el.classList.remove("selected");
+            });
+            var chosenLabel = target.closest(".option-card");
+            if (chosenLabel) chosenLabel.classList.add("selected");
+          }
+          if (currentMode === "practice") {
+            gradeSingleMCQ(idx);
+          }
+        } else if (name.startsWith("t")) {
+          var parts = name.slice(1).split("-");
+          var ti = parseInt(parts[0], 10);
+          var tj = parseInt(parts[1], 10);
+          var item = tfContainer.querySelector('[data-tf="' + ti + "-" + tj + '"]');
+          if (item) {
+            item.querySelectorAll(".tf-pill").forEach(function (el) {
+              el.classList.remove("selected");
+            });
+            var chosenPill = target.closest(".tf-pill");
+            if (chosenPill) chosenPill.classList.add("selected");
+          }
+          if (currentMode === "practice") {
+            gradeSingleTF(ti, tj);
+          }
+        }
+
+        updateProgress();
+      });
+
+      /* ===========================
+         SUBMIT & RESULT SUMMARY
+         =========================== */
+      function submitQuiz() {
+        stopTimer();
+        var score = 0;
+        var done = 0;
+
+        mcqs.forEach(function (q, i) {
+          var card = mcqContainer.querySelector('[data-mcq="' + i + '"]');
+          var chosen = card.querySelector("input:checked");
+          var opts = card.querySelectorAll(".option-card");
+          var fb = document.getElementById("mf-" + i);
+
+          opts.forEach(function (opt, j) {
+            opt.classList.remove("correct", "wrong");
+            if (j === q.a) opt.classList.add("correct");
+          });
+
+          if (chosen) {
+            done += 1;
+            var val = parseInt(chosen.value, 10);
+            if (val === q.a) {
+              score += 1;
+              fb.className = "feedback show ok";
+              fb.textContent = "✓ Chính xác! Đáp án đúng: " + LETTERS[q.a];
+            } else {
+              opts[val].classList.add("wrong");
+              fb.className = "feedback show err";
+              fb.textContent = "✕ Chưa đúng. Đáp án đúng: " + LETTERS[q.a];
+            }
+          } else {
+            fb.className = "feedback show muted";
+            fb.textContent = "Chưa chọn. Đáp án đúng: " + LETTERS[q.a];
+          }
+        });
+
+        tfs.forEach(function (q, i) {
+          q.s.forEach(function (st, j) {
+            var answer = st[1];
+            var item = tfContainer.querySelector('[data-tf="' + i + "-" + j + '"]');
+            var chosen = item.querySelector("input:checked");
+            var pills = item.querySelectorAll(".tf-pill");
+            var fb = document.getElementById("tf-" + i + "-" + j);
+
+            pills.forEach(function (pill) {
+              pill.classList.remove("correct", "wrong");
+            });
+
+            if (chosen) {
+              done += 1;
+              var isRight = (chosen.value === "true") === answer;
+              var selectedPill = chosen.closest(".tf-pill");
+              if (isRight) {
+                score += 1;
+                selectedPill.classList.add("correct");
+                fb.className = "feedback show ok";
+                fb.textContent = "✓ Chính xác!";
+              } else {
+                selectedPill.classList.add("wrong");
+                fb.className = "feedback show err";
+                fb.textContent = "✕ Chưa đúng. Đáp án đúng: " + (answer ? "Đúng" : "Sai");
+              }
+            } else {
+              fb.className = "feedback show muted";
+              fb.textContent = "Chưa chọn. Đáp án đúng: " + (answer ? "Đúng" : "Sai");
+            }
+          });
+        });
+
+        var pct = Math.round((score / TOTAL_ITEMS) * 100);
+        var score10 = ((score / TOTAL_ITEMS) * 10).toFixed(2);
+        var radius = 52;
+        var circumference = 2 * Math.PI * radius;
+        var offset = circumference - (pct / 100) * circumference;
+
+        var ratingText = "Cần cố gắng thêm";
+        var ratingClass = "rating-low";
+        var ringColor = "#f59e0b";
+        if (pct >= 80) {
+          ratingText = "Xuất sắc!";
+          ratingClass = "rating-good";
+          ringColor = "#10b981";
+        } else if (pct >= 65) {
+          ratingText = "Khá tốt!";
+          ratingClass = "rating-mid";
+          ringColor = "#2563eb";
+        }
+
+        resultCard.innerHTML =
+          '<div class="result-grid">' +
+            '<div class="ring-box">' +
+              '<svg viewBox="0 0 120 120">' +
+                '<circle class="ring-bg" cx="60" cy="60" r="' + radius + '"></circle>' +
+                '<circle id="scoreRing" class="ring-progress" cx="60" cy="60" r="' + radius + '" stroke="' + ringColor + '" stroke-dasharray="' + circumference + '" stroke-dashoffset="' + circumference + '"></circle>' +
+              '</svg>' +
+              '<div class="ring-center">' +
+                '<span class="ring-pct">' + pct + '%</span>' +
+                '<span class="ring-label">Chính xác</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="result-info">' +
+              '<span class="rating-pill ' + ratingClass + '">' + ratingText + '</span>' +
+              '<h2 class="result-title">Kết quả: ' + score + '/' + TOTAL_ITEMS + ' ý đúng</h2>' +
+              '<p class="result-desc">Bạn đã trả lời ' + done + '/' + TOTAL_ITEMS + ' ý. Đáp án đúng được tô xanh; lựa chọn sai được tô đỏ.</p>' +
+              '<div class="stats-grid">' +
+                '<div class="stat-box"><div class="stat-label">Điểm thang 10</div><div class="stat-val blue">' + score10 + '</div></div>' +
+                '<div class="stat-box"><div class="stat-label">Số ý đúng</div><div class="stat-val">' + score + '/' + TOTAL_ITEMS + '</div></div>' +
+                '<div class="stat-box"><div class="stat-label">Thời gian</div><div class="stat-val indigo">' + formatTime(elapsedSeconds) + '</div></div>' +
+              '</div>' +
+              '<button id="resultResetBtn" type="button" class="btn btn-secondary">Làm lại bài kiểm tra</button>' +
+            '</div>' +
+          '</div>';
+
+        resultCard.classList.add("show");
+
+        var resultResetBtn = document.getElementById("resultResetBtn");
+        if (resultResetBtn) {
+          resultResetBtn.addEventListener("click", resetQuiz);
+        }
+
+        requestAnimationFrame(function () {
+          var ring = document.getElementById("scoreRing");
+          if (ring) ring.style.strokeDashoffset = String(offset);
+        });
+
+        resultCard.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      /* ===========================
+         RESET & UNANSWERED SCROLL
+         =========================== */
+      function resetQuiz() {
+        document.querySelectorAll('input[type="radio"]').forEach(function (input) {
+          input.checked = false;
+          input.disabled = false;
+        });
+        document.querySelectorAll(".option-card, .tf-pill").forEach(function (el) {
+          el.classList.remove("selected", "correct", "wrong", "locked");
+        });
+        document.querySelectorAll(".feedback").forEach(function (fb) {
+          fb.textContent = "";
+          fb.className = "feedback";
+        });
+        resultCard.classList.remove("show");
+        resultCard.innerHTML = "";
+        elapsedSeconds = 0;
+        timerText.textContent = "00:00";
+        startTimer();
+        updateProgress();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function scrollToUnanswered() {
+        for (var i = 0; i < mcqs.length; i++) {
+          var mcqCard = mcqContainer.querySelector('[data-mcq="' + i + '"]');
+          if (!mcqCard.querySelector("input:checked")) {
+            mcqCard.scrollIntoView({ behavior: "smooth", block: "center" });
+            mcqCard.classList.add("highlight-miss");
+            setTimeout(function (el) {
+              el.classList.remove("highlight-miss");
+            }, 1400, mcqCard);
+            return;
+          }
+        }
+        for (var ti = 0; ti < tfs.length; ti++) {
+          for (var tj = 0; tj < tfs[ti].s.length; tj++) {
+            var tfItem = tfContainer.querySelector('[data-tf="' + ti + "-" + tj + '"]');
+            if (!tfItem.querySelector("input:checked")) {
+              tfItem.scrollIntoView({ behavior: "smooth", block: "center" });
+              tfItem.classList.add("highlight-miss");
+              setTimeout(function (el) {
+                el.classList.remove("highlight-miss");
+              }, 1400, tfItem);
+              return;
+            }
+          }
+        }
+        showToast("Bạn đã trả lời đủ cả 40 ý!");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      /* ===========================
+         EVENT BINDINGS & INIT
+         =========================== */
+      modePracticeBtn.addEventListener("click", function () { switchMode("practice"); });
+      modeExamBtn.addEventListener("click", function () { switchMode("exam"); });
+      submitBtn.addEventListener("click", submitQuiz);
+      bottomSubmitBtn.addEventListener("click", submitQuiz);
+      resetBtn.addEventListener("click", resetQuiz);
+      unansweredBtn.addEventListener("click", scrollToUnanswered);
+
+      renderMCQ();
+      renderTF();
+      updateModeUI();
+      updateProgress();
+      startTimer();
+    })();
+  </script>
+</body>
+</html>
